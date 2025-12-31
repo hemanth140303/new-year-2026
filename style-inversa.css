@@ -1,0 +1,474 @@
+/* Add to style-inversa.css */
+.gallery-link-btn {
+    display: inline-block;
+    padding: 15px 40px;
+    background: #333;
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    border: 1px solid #444;
+    transition: all 0.3s ease;
+}
+
+.gallery-link-btn:hover {
+    background: #ff4757; /* Red accent on hover */
+    border-color: #ff4757;
+    transform: translateY(-3px);
+}
+/* style-inversa.css - Friend Pages (Mobile Optimized) */
+
+/* RESET */
+body {
+    background-color: #0a0a0a;
+    color: #f0f0f0;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    width: 100%;
+
+/* NAV */
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 30px 5% 20px 5%; /* % padding helps on different screens */
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    position: fixed;
+    width: 90%;
+    top: 0;
+    z-index: 100;
+    mix-blend-mode: difference;
+    box-sizing: border-box;
+}
+
+/* HERO SECTION */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 5%; /* Percentage padding */
+    position: relative;
+    box-sizing: border-box;
+}
+
+h1 {
+    font-size: clamp(3rem, 10vw, 8rem); /* MAGIC: Scales automatically between 3rem and 8rem */
+    line-height: 0.9;
+    margin: 0;
+    text-transform: uppercase;
+    word-break: break-word; /* Prevents long names from breaking layout */
+}
+
+h4 {
+    color: #888;
+    margin-bottom: 20px;
+    letter-spacing: 3px;
+    font-weight: 400;
+    font-size: 0.9rem;
+}
+
+.subtitle {
+    margin-top: 30px;
+    max-width: 90%;
+    color: #aaa;
+    line-height: 1.5;
+    font-size: 1rem;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 5%;
+    font-size: 0.7rem;
+    color: #666;
+    animation: bounce 2s infinite;
+}
+
+/* MEMORY BLOCKS */
+.memory-block {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 5%;
+    min-height: auto; /* Remove fixed height for flexibility */
+    gap: 50px;
+    background-color: #0f0f0f;
+    border-top: 1px solid #222;
+    box-sizing: border-box;
+}
+
+.memory-block.reverse {
+    flex-direction: row-reverse;
+}
+
+.memory-image {
+    flex: 1;
+    width: 100%;
+    max-width: 600px;
+}
+
+.memory-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+    filter: grayscale(100%);
+    transition: filter 0.5s ease, transform 0.5s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.memory-block:hover .memory-image img {
+    filter: grayscale(0%);
+    transform: scale(1.02);
+}
+
+.memory-text {
+    flex: 1;
+    max-width: 500px;
+}
+
+.chapter-num {
+    font-family: monospace;
+    color: #ff4757;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.memory-text h2 {
+    font-size: 2.5rem;
+    margin: 0 0 20px 0;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.memory-text p {
+    color: #aaa;
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+/* FINAL WISH */
+.final-wish {
+    min-height: 90vh; /* Better for mobile browsers */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: radial-gradient(circle at center, #1a1a1a 0%, #000 70%);
+    padding: 20px;
+}
+
+.final-wish h1 {
+    font-size: clamp(3rem, 8vw, 6rem); /* Responsive font size */
+    margin-bottom: 20px;
+}
+
+.highlight { color: #ff4757; }
+
+.celebrate-btn {
+    padding: 15px 30px; /* Slightly smaller padding */
+    font-size: 1rem;
+    background: transparent;
+    border: 2px solid #fff;
+    color: #fff;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-top: 30px;
+    transition: all 0.3s;
+    /* Disable touch highlight on mobile */
+    -webkit-tap-highlight-color: transparent; 
+}
+
+.celebrate-btn:active {
+    background: #fff;
+    color: #000;
+}
+
+.back-link {
+    color: #666;
+    text-decoration: none;
+    font-size: 0.9rem;
+    margin-top: 30px;
+    display: inline-block;
+    padding: 10px; /* Easier to tap */
+}
+
+/* ANIMATIONS */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(10px); }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- MOBILE SPECIFIC FIXES --- */
+@media (max-width: 768px) {
+    /* Stack content vertically */
+    .memory-block, .memory-block.reverse {
+        flex-direction: column; 
+        padding: 60px 20px;
+        text-align: left;
+        gap: 30px;
+    }
+
+    .memory-text h2 {
+        font-size: 2rem;
+    }
+    
+    .chapter-num {
+        margin-top: 10px;
+    }
+
+    /* Fix image getting cut off */
+    .memory-image {
+        width: 100%; 
+    }
+    
+    /* Center final wish on small screens */
+    .final-wish {
+        padding: 40px 20px;
+    }
+}
+/* style-inversa.css - The Cinematic Design for Friend Pages */
+
+/* RESET & BASICS */
+body {
+    background-color: #0a0a0a; /* Deep Black */
+    color: #f0f0f0; /* Off-White */
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* NAVIGATION */
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 30px 50px;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    position: fixed;
+    width: 90%;
+    top: 0;
+    z-index: 100;
+    mix-blend-mode: difference; /* Cool effect over images */
+}
+
+/* HERO SECTION */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 50px;
+    position: relative;
+}
+
+.hero-content {
+    z-index: 10;
+}
+
+h1 {
+    font-size: 8rem; /* MASSIVE TEXT */
+    line-height: 0.9;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+h4 {
+    color: #888;
+    margin-bottom: 20px;
+    letter-spacing: 3px;
+    font-weight: 400;
+}
+
+.subtitle {
+    margin-top: 30px;
+    max-width: 400px;
+    color: #aaa;
+    line-height: 1.5;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 50px;
+    left: 50px;
+    font-size: 0.8rem;
+    color: #666;
+    animation: bounce 2s infinite;
+}
+
+/* --- MEMORY BLOCKS (Image + Text) --- */
+.memory-block {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 5%;
+    min-height: 80vh; 
+    gap: 50px;
+    background-color: #0f0f0f; /* Slightly lighter background for contrast */
+    border-top: 1px solid #222;
+}
+
+/* Alternate the layout (Image Right, Text Left) */
+.memory-block.reverse {
+    flex-direction: row-reverse;
+}
+
+.memory-image {
+    flex: 1;
+    max-width: 600px;
+    position: relative;
+}
+
+.memory-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    filter: grayscale(100%); /* B&W initially */
+    transition: filter 0.5s ease, transform 0.5s ease;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+.memory-block:hover .memory-image img {
+    filter: grayscale(0%); /* Color on hover */
+    transform: scale(1.02);
+}
+
+.memory-text {
+    flex: 1;
+    max-width: 500px;
+}
+
+.chapter-num {
+    font-family: monospace;
+    color: #ff4757; /* Red Accent */
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.memory-text h2 {
+    font-size: 3rem;
+    margin: 0 0 20px 0;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.memory-text p {
+    color: #aaa;
+    line-height: 1.6;
+    font-size: 1.1rem;
+}
+
+/* --- FINAL WISH SECTION --- */
+.final-wish {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: radial-gradient(circle at center, #1a1a1a 0%, #000 70%);
+}
+
+.final-wish h1 {
+    font-size: 5rem;
+    line-height: 1;
+    margin-bottom: 20px;
+}
+
+.highlight {
+    color: #ff4757; 
+}
+
+.celebrate-btn {
+    padding: 20px 50px;
+    font-size: 1.2rem;
+    background: transparent;
+    border: 2px solid #fff;
+    color: #fff;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-top: 30px;
+    transition: all 0.3s;
+}
+
+.celebrate-btn:hover {
+    background: #fff;
+    color: #000;
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+}
+
+.back-link {
+    color: #666;
+    text-decoration: none;
+    font-size: 0.9rem;
+    margin-top: 20px;
+}
+
+/* ANIMATIONS */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(10px); }
+}
+
+/* Reveal Classes (Used by script-inversa.js) */
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+    h1 { font-size: 4rem; }
+    
+    .memory-block, .memory-block.reverse {
+        flex-direction: column; /* Stack vertically on phone */
+        padding: 50px 20px;
+        text-align: left;
+    }
+    
+    .memory-text h2 { font-size: 2rem; }
+    
+    .final-wish h1 { font-size: 3rem; }
+}
+
+/* --- MOBILE SCROLL COLOR FIX --- */
+@media (max-width: 768px) {
+    /* On mobile, when the .memory-block gets the 'active' class 
+       (triggered by your script-inversa.js), we remove the grayscale 
+       automatically.
+    */
+    .memory-block.active .memory-image img {
+        filter: grayscale(0%) !important; /* Force color */
+        transform: scale(1.02); /* Slight zoom for effect */
+        opacity: 1;
+    }
+}
+}

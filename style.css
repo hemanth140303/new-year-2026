@@ -1,0 +1,159 @@
+/* style.css - COMPLETE FIX */
+
+/* 1. RESET & BASICS */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #050505; /* Black background fallback */
+    color: white;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+}
+
+/* 2. BACKGROUND LAYERS */
+#starfield {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -10; /* Behind everything */
+}
+
+.bg-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 0.5s ease, transform 6s ease;
+    z-index: -5;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6); /* Dark tint over images */
+    z-index: -4;
+    pointer-events: none;
+}
+
+/* 3. MENU CONTAINER */
+.menu-container {
+    width: 100%;
+    max-width: 800px;
+    padding: 20px;
+    z-index: 10;
+}
+
+/* 4. TEXT STYLES */
+.label {
+    font-size: 0.9rem;
+    color: #ff4757; /* Red Color */
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+    padding-left: 20px;
+    font-weight: bold;
+}
+
+/* 5. LIST STYLING (The Fix) */
+ul.friend-list {
+    list-style: none !important; /* Forces bullets to go away */
+    padding: 0;
+    margin: 0;
+}
+
+li {
+    list-style: none; /* Extra safety */
+}
+
+/* 6. LINK STYLING (Removing Blue Text) */
+.menu-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none !important; /* Removes underline */
+    color: #888 !important; /* Grey text by default */
+    padding: 25px 20px;
+    border-bottom: 1px solid #333;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.menu-link:hover {
+    color: #fff !important; /* White on hover */
+    padding-left: 40px; /* Slide effect */
+    border-bottom: 1px solid #fff;
+}
+
+/* 7. INSIDE THE LINK */
+.number {
+    font-family: monospace;
+    font-size: 1rem;
+    margin-right: 30px;
+    color: #555;
+}
+
+.name {
+    font-size: 3.5rem; /* Big Text */
+    font-weight: 700;
+    text-transform: uppercase;
+    flex-grow: 1;
+    line-height: 1;
+}
+
+.arrow {
+    font-size: 2rem;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.3s ease;
+}
+
+.menu-link:hover .arrow {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* 8. TOP NAV */
+nav {
+    position: absolute;
+    top: 0;
+    width: 90%;
+    padding: 30px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    color: #666;
+    text-transform: uppercase;
+    z-index: 20;
+}
+
+/* 9. MOBILE RESPONSIVENESS */
+@media (max-width: 600px) {
+    .name {
+        font-size: 2.2rem; /* Smaller on phone */
+    }
+    .menu-link {
+        padding: 20px 10px;
+    }
+    .number {
+        margin-right: 15px;
+    }
+    .arrow {
+        display: none; /* Hide arrow on phone */
+    }
+    nav {
+        padding: 20px;
+    }
+}

@@ -1,0 +1,158 @@
+/* style-gallery.css - Parallax & Mobile Ready */
+
+/* Dark Theme Reset */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #050505;
+    color: white;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+/* Nav */
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 30px;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    color: #666;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 10;
+}
+
+.home-link {
+    color: #fff;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border 0.3s;
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 80px 20px 50px;
+}
+
+header h1 {
+    font-size: 3rem;
+    letter-spacing: 5px;
+    margin: 0;
+    font-weight: 300;
+}
+
+header p {
+    color: #666;
+    margin-top: 15px;
+    font-family: monospace;
+}
+
+/* The Grid Layout */
+.gallery-container {
+    padding: 20px;
+    display: grid;
+    /* Desktop: 3 Columns, Tablet: 2, Mobile: 1 */
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 40px; /* More space for a cinematic feel */
+    max-width: 1400px;
+    margin: 0 auto 100px;
+}
+
+/* The Card Wrapper */
+.gallery-item {
+    opacity: 0; /* Hidden initially, shown by GSAP */
+    transform: translateY(50px);
+}
+
+/* The Image Container (Mask) */
+.image-wrapper {
+    width: 100%;
+    height: 500px; /* Taller images look better */
+    overflow: hidden; /* Crucial for parallax */
+    border-radius: 4px;
+    position: relative;
+    cursor: pointer;
+}
+
+/* The Image Itself */
+.image-wrapper img {
+    width: 100%;
+    height: 120%; /* Taller than container for parallax movement */
+    object-fit: cover;
+    object-position: center;
+    filter: grayscale(100%);
+    transition: filter 0.5s ease;
+}
+
+.image-wrapper:hover img {
+    filter: grayscale(0%);
+}
+
+/* LIGHTBOX */
+.lightbox {
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.lightbox.active {
+    display: flex;
+    animation: fadeIn 0.3s;
+}
+
+.lightbox-img {
+    max-width: 90%;
+    max-height: 80vh;
+    border: 1px solid #333;
+}
+
+.caption {
+    margin-top: 20px;
+    color: #fff;
+    font-family: monospace;
+    letter-spacing: 2px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    color: #fff;
+    font-size: 3rem;
+    cursor: pointer;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* --- MOBILE OPTIMIZATION --- */
+@media (max-width: 768px) {
+    header h1 { font-size: 2rem; }
+    
+    .gallery-container {
+        grid-template-columns: 1fr; /* Single column stream */
+        gap: 30px;
+        padding: 15px;
+    }
+    
+    .image-wrapper {
+        height: 450px; /* Full screen height feel */
+    }
+    
+    /* On mobile, remove grayscale automatically */
+    .image-wrapper img {
+        filter: grayscale(0%);
+    }
+}

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protocol: CHICHU</title>
+    <link rel="stylesheet" href="style-inversa.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">HI CHCHU</div>
+        <div class="date">DEC 31, 2025</div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1 class="slide-up">CHICHU</h1>
+            <p class="subtitle fade-in-delay">Loading Travel Diaries...</p>
+        </div>
+        <div class="scroll-indicator">SCROLL TO UNLOCK ↓</div>
+    </header>
+
+    <section class="memory-block reveal">
+        <div class="memory-image">
+            <img src="assets/chichu-1.jpg" alt="The View">
+        </div>
+        <div class="memory-text">
+            <span class="chapter-num">01 // THE JOURNEY</span>
+            <h2>NEW HEIGHTS</h2>
+            <p>
+                It's not just about the destination, but who you stand beside when you 
+                get there. This view was incredible, but sharing it with you made it 
+                unforgettable. Here's to scaling even bigger mountains in 2026.
+            </p>
+        </div>
+    </section>
+
+    <section class="memory-block reverse reveal">
+        <div class="memory-image">
+            <img src="assets/chichu-2.jpg" alt="Night Drive">
+        </div>
+        <div class="memory-text">
+            <span class="chapter-num">02 // THE SMILES</span>
+            <h2>ALWAYS SHINING</h2>
+            <p>
+                Late night drives, random stops, and genuine smiles. It's in these 
+                quiet, unplanned moments where the real memories are made. 
+                Keep smiling like that—it lights up everything around you.
+            </p>
+        </div>
+    </section>
+
+    <section class="memory-block reveal">
+        <div class="memory-image">
+            <img src="assets/chichu-3.jpg" alt="Beach Day">
+        </div>
+        <div class="memory-text">
+            <span class="chapter-num">03 // THE VIBE</span>
+            <h2>SUN & SAND</h2>
+            <p>
+                Sun, waves, and endless laughter. You bring a brightness to life that 
+                feels just like this perfect day by the ocean. May your New Year be 
+                as breezy and beautiful as this moment.
+            </p>
+        </div>
+    </section>
+
+    <footer class="final-wish reveal">
+        <h1>HAPPY<br>NEW YEAR<br><span class="highlight">2026</span></h1>
+        <p>Your adventure continues.</p>
+        
+        <button class="celebrate-btn" onclick="launchFireworks()">LAUNCH CELEBRATION</button>
+        
+        <div style="margin-top: 20px;">
+            <a href="gallery.html" class="gallery-link-btn">VIEW OUR GALLERY</a>
+        </div>
+        <br><br>
+        <a href="index.html" class="back-link">← RETURN TO MENU</a>
+    </footer>
+
+    <script src="script-inversa.js"></script>
+    
+    <script>
+        function launchFireworks() {
+            var duration = 3000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#ff4757', '#2ed573', '#ffffff'] // Red, Green, White
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#ff4757', '#2ed573', '#ffffff']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protocol: CHAITU</title>
+    <link rel="stylesheet" href="style-inversa.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">HI CHAITU</div>
+        <div class="date">DEC 31, 2025</div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1 class="slide-up">CHAITU</h1>
+            <p class="subtitle fade-in-delay">Loading Best Memories of 2025...</p>
+        </div>
+        <div class="scroll-indicator">SCROLL TO UNLOCK ↓</div>
+    </header>
+
+    <section class="memory-block reveal">
+        <div class="memory-image">
+            <img src="assets/chaitu3.jpg" alt="Traditional Day">
+        </div>
+        <div class="memory-text">
+            <span class="chapter-num">01 // THE VIBE</span>
+            <h2>PURE CLASS</h2>
+            <p>
+                Whether it's a haldhi or a festival day, you always bring the style. 
+                This candid moment says it all—genuine laughter and conversations that 
+                never get boring. Stay classy.
+                But Ik it is a candidate pic lol.
+            </p>
+        </div>
+    </section>
+
+    <section class="memory-block reverse reveal">
+        <div class="memory-image">
+            <img src="assets/chaitu2.jpg" alt="Mirror Selfie">
+        </div>
+        <div class="memory-text">
+            <span class="chapter-num">02 // THE CHAOS</span>
+            <h2>PARTNERS IN CRIME</h2>
+            <p>
+                From mirror selfies to recording our random adventures with that GoPro. 
+                We might look serious here, but we know the craziness that happens 
+                behind the scenes. Here's to capturing more epic moments in 2026.
+            </p>
+        </div>
+    </section>
+
+    <section class="memory-block reveal">
+        <div class="memory-image">
+            <img src="assets/chaitu1.jpg" alt="The Beach">
+        </div>
+        <div class="memory-text">
+            <span class="chapter-num">03 // THE VISION</span>
+            <h2>NEW HORIZONS</h2>
+            <p>
+                Looking ahead at everything we are going to conquer. The waves change, 
+                but this brotherhood stays solid. Let's look forward to bigger goals 
+                and better views next year.
+            </p>
+        </div>
+    </section>
+
+    <footer class="final-wish reveal">
+        <h1>HAPPY<br>NEW YEAR<br><span class="highlight">2026</span></h1>
+        <p>Let's dominate this year.</p>
+        
+        <button class="celebrate-btn" onclick="launchFireworks()">LAUNCH CELEBRATION</button>
+        
+        <div style="margin-top: 20px;">
+            <a href="gallery.html" class="gallery-link-btn">VIEW OUR GALLERY</a>
+        </div>
+        <br><br>
+        <a href="index.html" class="back-link">← RETURN TO MENU</a>
+    </footer>
+
+    <script src="script-inversa.js"></script>
+    
+    <script>
+        function launchFireworks() {
+            var duration = 3000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#ff4757', '#ffffff'] 
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#ff4757', '#ffffff']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+    </script>
+</body>
+</html>

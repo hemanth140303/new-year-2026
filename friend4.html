@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protocol: MINNU</title>
+    <link rel="stylesheet" href="style-inversa.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">HI MINNU</div>
+        <div class="date">DEC 31, 2025</div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1 class="slide-up">MINNU</h1>
+            <p class="subtitle fade-in-delay">Loading Grace & Good Times...</p>
+        </div>
+        <div class="scroll-indicator">SCROLL TO UNLOCK ↓</div>
+    </header>
+
+    <section class="memory-block reveal">
+        <div class="memory-image">
+            <img src="assets/minnu-1.jpg" alt="Traditional Elegance">
+        </div>
+        <div class="memory-text">
+            <span class="chapter-num">01 // THE GRACE</span>
+            <h2>TIMELESS</h2>
+            <p>
+                There's a quiet confidence about you that just shines, especially in moments like this. 
+                Elegant, poised, and full of grace. May your New Year be as beautiful as this picture.
+            </p>
+        </div>
+    </section>
+
+    <section class="memory-block reverse reveal">
+        <div class="memory-image">
+            <img src="assets/minnu-2.jpg" alt="Candid Moment">
+        </div>
+        <div class="memory-text">
+            <span class="chapter-num">02 // THE DEPTH</span>
+            <h2>THOUGHTFUL SOUL</h2>
+            <p>
+                Behind the laughter, there's a deep thinker and a kind heart. 
+                I appreciate the conversations and the calm presence you bring. 
+                Never lose that thoughtful spark.
+            </p>
+        </div>
+    </section>
+
+    <section class="memory-block reveal">
+        <div class="memory-image">
+            <img src="assets/minnu-3.jpg" alt="Car Selfie Fun">
+        </div>
+        <div class="memory-text">
+            <span class="chapter-num">03 // THE JOY</span>
+            <h2>PURE HAPPINESS</h2>
+            <p>
+                And then there's this side—the fun, unfiltered joy of just hanging out. 
+                Road trips and random selfies wouldn't be the same without your smile. 
+                Let's keep the good times rolling in 2026.
+            </p>
+        </div>
+    </section>
+
+    <footer class="final-wish reveal">
+        <h1>HAPPY<br>NEW YEAR<br><span class="highlight">2026</span></h1>
+        <p>Shine bright this year.</p>
+        
+        <button class="celebrate-btn" onclick="launchFireworks()">LAUNCH CELEBRATION</button>
+        
+        <div style="margin-top: 20px;">
+            <a href="gallery.html" class="gallery-link-btn">VIEW OUR GALLERY</a>
+        </div>
+        <br><br>
+        <a href="index.html" class="back-link">← RETURN TO MENU</a>
+    </footer>
+
+    <script src="script-inversa.js"></script>
+    
+    <script>
+        function launchFireworks() {
+            var duration = 3000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#ff4757', '#a29bfe', '#ffffff'] // Red, Purple, White
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#ff4757', '#a29bfe', '#ffffff']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+    </script>
+</body>
+</html>

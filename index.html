@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Protocol</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="starfield"></canvas>
+
+    <div id="bg-layer" class="bg-layer"></div>
+    <div class="overlay"></div>
+    <main class="menu-container">
+        <div class="label">WHO ARE YOU?</div>
+        
+        <ul class="friend-list">
+            <li>
+                <a href="friend1.html" class="menu-link" onmouseenter="changeBg('assets/friend1.jpg')" onmouseleave="resetBg()">
+                    <span class="number">001</span>
+                    <span class="name">CHAITU</span>
+                    <span class="arrow">→</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="friend2.html" class="menu-link" onmouseenter="changeBg('assets/friend2.jpg')" onmouseleave="resetBg()">
+                    <span class="number">002</span>
+                    <span class="name">CHICHU</span>
+                    <span class="arrow">→</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="friend3.html" class="menu-link" onmouseenter="changeBg('assets/friend3.jpg')" onmouseleave="resetBg()">
+                    <span class="number">003</span>
+                    <span class="name">CHINNA</span>
+                    <span class="arrow">→</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="friend4.html" class="menu-link" onmouseenter="changeBg('assets/friend4.jpg')" onmouseleave="resetBg()">
+                    <span class="number">004</span>
+                    <span class="name">MINNU</span>
+                    <span class="arrow">→</span>
+                </a>
+            </li>
+        </ul>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>
